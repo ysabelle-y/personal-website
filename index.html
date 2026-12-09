@@ -1,3 +1,17 @@
+<!-- AI Disclosure: 
+1. AI assistance in adding images as backgrounds to each of the link boxes
+ Prompt: how to add an image as the background of each link box/ how to adjust image to show specific portion/ how to adjust opacity of image/ how to make image brighter
+
+2. AI assistance in learning how to create clickable links to each section and making scrolling smooth
+Prompt: how to turn home page text into clickable links to each section
+
+3. AI assistance with arranging photo gallery to ensure it fits into designated box
+Prompt: how to size images so it fits within space/ doesn't go past boundaries
+     
+4. AI assistance in general debugging/ solving issues with spacing 
+Prompt: why are margins/spacing not working properly; why are grid sections bleeding over its limit; how to remove extra spacing underneath section;
+-->
+
 <!DOCTYPE html>
 <html lang="en-CA">
   <head>
@@ -9,61 +23,273 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marko+One&family=Parisienne&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Marko+One&family=Parisienne&display=swap" rel="stylesheet">
+
     <style>
       html {
         font-size: 20px;
+        scroll-behavior: smooth;
+      }
+
+      * {
+        box-sizing: border-box;
       }
 
       body {
         background-color: #421C2B;
         color: #2f1d1c;
         text-align: center;
+        margin: 0 auto;
       }
 
       h1 {
         font-family: "Parisienne", cursive;
-        font-size: 2.5em;
-        margin-bottom: 30px;
+        font-size: 3em;
         display: inline-block;
-        width: 800px;
+        margin-top: 20px;
+        width: 1000px;
         background-color: #D9CECE;
+        border-radius: 15px;
+        border: 10px double #AD9999;
       }
-      
+
       h2 {
-        font-family: "Parisienne", cursive;
-        font-size: 2.25em;
-        margin-bottom: 30px;
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.5em;
         width: 500px;
+        height: 300px;
         background-color: #D9CECE;
+        margin: 0 auto;
+        align-content: center;
+      }
+
+      p {
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.25em;
+        width: 500px;
+        height: 300px;
+        background-color: #D9CECE;
+        margin: 0 auto;
+        align-content: center;
+        border: 5px solid #AD9999;
+        padding: 25px;
       }
 
       .container {
         display: grid;
-        grid-template-columns: 50% 50%;
+        grid-template-columns: 500px 500px;
         gap: 20px;
         max-width: 1200px;
         margin: 0 auto;
+        justify-content: center;
+      }
+
+      .grid-item {
+        max-width: 500px;
+      }
+
+      .grid-item img {
+        width: 500px;
+        height: 480px;
+        object-fit: cover;
+        margin-top: 20px;
+      }
+
+      .home {
+        padding-bottom: 50px;
+      }
+
+      .home .grid-item:nth-child(1) h2 {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.2)), url("Galliano1.jpg");
+        background-position: center 15%;
+      }
+
+      .home .grid-item:nth-child(2) h2 {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.2)), url("Mcqueen1.jpg");
+        background-position: center 25%;
+      }
+
+      .home .grid-item:nth-child(3) h2 {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.2)), url("Wun1.jpg");
+        background-position: center 10%;
+      }
+
+      .home .grid-item:nth-child(4) h2 {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.2)), url("Vanherpen1.jpg");
+        background-position: center 20%;
+      }
+
+      .John-Galliano {
+        background-color: #6b303D;
+      }
+
+      .Alexander-McQueen {
+        background-color: #59434A;
+      }
+
+      .Robert-Wun {
+        background-color: #48232D;
+      }
+
+      .Iris-VanHerpen {
+        background-color: #85545C;
+      }
+
+      .gallery {
+        background-color: #D9CECE;
+        width: 500px;
+        height: 800px;
+        margin-bottom: 50px;
+        display: grid;
+        grid-template-columns: 230px 230px;
+        gap: 10px;
+        justify-content: center;
+        padding: 10px;
+        border: 3px solid #AD9999;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .footer {
+        padding: 15px;
+        background-color: #D9CECE;
+        text-align: center;
+      }
+
+      .footer p {
+        font-size: 1em;
+        color: #2f1d1c;
+        height: 80px;
+        width: 1000px;
+        border: 0px;
+      }
+
+      .footer a {
+        color: #9E3E60;
+      }
+
+      .home a {
+        text-decoration: none;
+        color: #EBE4E7;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .home a:hover {
+        color: #5C0A25;
+      }
+
+      .footer a:hover {
+        color: #820830;
       }
     </style>
   </head>
   <body>
-    <h1>Avant-Garde Archives</h1>
-    <div class="container">
-      <div class="grid-item">
-        <h2>John Galliano</h2>
+    <div class="home">
+      <h1>Avant-Garde Archives</h1>
+      <div class="container">
+        <div class="grid-item">
+          <h2><a href="#galliano">John Galliano</a></h2>
+        </div>
+
+        <div class="grid-item">
+          <h2><a href="#mcqueen">Alexander McQueen</a></h2>
+        </div>
+
+        <div class="grid-item">
+          <h2><a href="#wun">Robert Wun</a></h2>
+        </div>
+
+        <div class="grid-item">
+          <h2><a href="#vanherpen">Iris Van Herpen</a></h2>
+        </div>
       </div>
-      
-      <div class="grid-item">
-        <h2>Alexander McQueen</h2>
+    </div>
+
+    <div class="John-Galliano" id="galliano">
+      <h1>John Galliano</h1>
+      <div class="container">
+        <div class="gallery">
+          <img src="Galliano1.jpg" alt="John Galliano - design">
+          <img src="Galliano2.jpg" alt="John Galliano - design">
+          <img src="Galliano3.jpg" alt="John Galliano - design">
+          <img src="Galliano4.jpg" alt="John Galliano - design">
+        </div>
+
+        <div class="grid-item">
+          <p>Drawing inspiration from art and history, Galliano weaves tales of love, loss and triumph in fabric. Known for theatrical silhuoettes and cultural influence, his garments reinvent the past and shape the future.</p>
+
+          <img src="GallianoPortrait.jpeg" alt="John Galliano portrait">
+        </div>
       </div>
-      
-      <div class="grid-item">
-        <h2>Robert Wun</h2>
+    </div>
+
+    <div class="Alexander-McQueen" id="mcqueen">
+      <h1>Alexander McQueen</h1>
+      <div class="container">
+        <div class="grid-item">
+          <p>A master at challenging the status quo, McQueen takes the grotesque and turns it into something beautiful. Drawing on dark themes and unusual motifs, every piece is imbued with raw emotion and rebellion.</p>
+
+          <img src="McQueenPortrait.jpg" alt="Alexader McQueen portrait">
+        </div>
+
+        <div class="gallery">
+          <img src="Mcqueen1.jpg" alt="Alexander McQueen - design">
+          <img src="Mcqueen2.jpg" alt="Alexander McQueen - design">
+          <img src="Mcqueen3.jpg" alt="Alexander McQueen - design">
+          <img src="Mcqueen4.jpg" alt="Alexander McQueen - design">
+        </div>
       </div>
-      
-      <div class="grid-item">
-        <h2>Iris Van Herpen</h2>
+    </div>
+
+    <div class="Robert-Wun" id="wun">
+      <h1>Robert Wun</h1>
+      <div class="container">
+        <div class="gallery">
+          <img src="Wun1.jpg" alt="Robert Wun - design">
+          <img src="Wun2.jpg" alt="Robert Wun - design">
+          <img src="Wun3.jpg" alt="Robert Wun - design">
+          <img src="Wun4.jpg" alt="Robert Wun - design">
+        </div>
+
+        <div class="grid-item">
+          <p>Known for sculpture-like pieces and bold tailoring, Wun blurs the lines between fashion and architecture. As each garment tells a fragment of a story, the runway becomes a theater, and each piece, a character brought to life.</p>
+
+          <img src="WunPortrait.jpeg" alt="Robert Wun portrait">
+        </div>
       </div>
+    </div>
+
+    <div class="Iris-VanHerpen" id="vanherpen">
+      <h1>Iris Van Herpen</h1>
+      <div class="container">
+        <div class="grid-item">
+          <p> An innovator of many disciplines, Van Herpen creates pieces where art and science become one. Utilizing technology and finding inspiration in the natural world, she pushes the bounds of what fashion is capable of.</p>
+
+          <img src="VanherpenPortrait.webp" alt="Iris Van Herpen portrait">
+        </div>
+
+        <div class="gallery">
+          <img src="Vanherpen1.jpg" alt="Iris Van Herpen - design">
+          <img src="Vanherpen2.jpg" alt="Iris Van Herpen - design">
+          <img src="Vanherpen3.jpg" alt="Iris Van Herpen - design">
+          <img src="Vanherpen4.jpg" alt="Iris Van Herpen - design">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Created by <a href="mailto:ysabelleyambao13@gmail.com">Ysabelle Yambao</a>. Learn more about <a href="https://vocal.media/styled/10-avant-garde-designers-you-need-to-know">avant-garde</a>!
+      </p>
     </div>
   </body>
 </html>
